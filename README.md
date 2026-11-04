@@ -62,14 +62,14 @@ plot_win_rate_vs_m_multi(
 )
 ```
 
-### How the plots read the CSVs
+### Output Figures
 
-- **Likelihood plot (Section 1)**:
+- **Demonstrative Evaluation: Likelihood plot (Section 1)**:
   - For each `m`, it takes the 2.5th, 50th, and 97.5th percentiles of `log_avg_likelihood_model_j` across trials.
   - The dashed vertical line marks `separation_m`: the smallest `m` from which the two models' percentile bands are disjoint for every larger `m` in the grid.
   - If no such `m` exists, the notebook prints a message and draws no line.
   - The function returns a dict mapping each model name to its percentile table, plus `separation_m`.
-- **Win-rate plots (Sections 2a and 2b)**:
+- **Comparative Evaluation: Win-rate plots (Sections 2a and 2b)**:
   - They show the same percentile summary of `win_rate_model_1`, plus the **mean** across trials as a dashed line and the 0.5 decision threshold as a dotted line.
   - They return the per-`m` summary table, with columns `lo`, `median`, `hi`, and `mean`. Section 2b returns one such table per label.
 
