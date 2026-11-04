@@ -79,3 +79,8 @@ plot_win_rate_vs_m_multi(
 ### Saving figures
 
 All three plot functions create the `save_path` directory if it is missing and never overwrite an existing file: if `name.png` exists they save `name_1.png`, `name_2.png`, and so on. Pass `save_path=None` to only display the figure.
+
+
+### Example Prompts
+
+The prompts, tested models, and feedback models evaluated in the paper *Evaluation Power for Generative Models: Demonstrations versus Comparisons* are specified in the Example_Prompts.md.
