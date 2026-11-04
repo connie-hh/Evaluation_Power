@@ -9,9 +9,23 @@ Namely, we compares two ways of deciding evaluation between two models:
 
 Both evaluators are bootstrapped over a grid of sample sizes `m`. `Data_Analysis.ipynb` plots how each evaluator's score changes as `m` grows.
 
-The scripts that produce the demonstrative and comparative data, as well as their evaluation algorithms, are documented in [Scripts/Demonstrative/README.md](Scripts/Demonstrative/README.md) and [Scripts/Comparative/README.md](Scripts/Comparative/README.md). This README covers the outputs of 
+The scripts that produce the demonstrative and comparative data, as well as their evaluation algorithms, are documented in [Scripts/Demonstrative/README.md](Scripts/Demonstrative/README.md) and [Scripts/Comparative/README.md](Scripts/Comparative/README.md). This README covers the outputs of the final step of each evaluation experiment, and how they can be analyzed in [Data_Analysis.ipynb](Data_Analysis.ipynb).
 
- This README covers the final step of each evaluation-experiment results and how they can be analyzed via (Data_Analysis.ipynb).
+```
+.
+├── Data_Analysis.ipynb
+├── Example_Data/example_outputs/            # example comparative data (model responses, judge requests)
+└── Scripts/
+    ├── Demonstrative/
+    │   ├── score_model_responses.py         # human demonstrations -> per-model log probs
+    │   └── run_model_likelihood_evaluator.py
+    └── Comparative/
+        ├── Data_Generation/
+        │   ├── p1_generate_tested_model_responses.py
+        │   ├── p2_format_comparative_data.py
+        │   └── p3_decode_comparative_data.py
+        └── run_winrate_evaluator.py
+```
 
 ## General Repository Requirements
 
@@ -25,7 +39,9 @@ pip install torch transformers               # upstream scoring / generation
 
 ## Data Generation and Evaluator Experiments.
 
-Refer to (Scripts/Demonstrative) and (Scripts/Comparative).
+Refer to [Scripts/Demonstrative/README.md](Scripts/Demonstrative/README.md) and [Scripts/Comparative/README.md](Scripts/Comparative/README.md).
+
+To compare the two evaluators directly (i.e. `Scripts/Demonstrative/run_model_likelihood_evaluator.py` and `Scripts/Comparative/run_winrate_evaluator.py`), use the same `R`, `M`, `m_grid`, and `--random_seed` for both runs.
 
 ## Analysis (`Data_Analysis.ipynb`)
 
@@ -33,11 +49,11 @@ The final analysis notebook plots each evaluator's respective output metrics aga
 
 | Notebook section | Function | Reads columns | Input file |
 |---|---|---|---|
-| 1. Model score | `plot_log_avg_likelihood_vs_m(df, ...)` | `m`, `log_avg_likelihood_model_1`, `log_avg_likelihood_model_2` | Output of `Scripts/Demonstratives/p3_run_model_likelihood_evaluator.py` |
-| 2a. One judge | `plot_win_rate_vs_m(df, ...)` | `m`, `win_rate_model_1` | Output of `p3_run_winrate_evaluator.py` |
-| 2b. Several judges | `plot_win_rate_vs_m_multi([paths or dfs], labels=...)` | `m`, `win_rate_model_1` | Several `Scripts/Comparative/p3_run_winrate_evaluator.py` outputs, e.g. one per judge model |
+| 1. Model score | `plot_log_avg_likelihood_vs_m(df, ...)` | `m`, `log_avg_likelihood_model_1`, `log_avg_likelihood_model_2` | Output of `Scripts/Demonstrative/run_model_likelihood_evaluator.py` |
+| 2a. One judge | `plot_win_rate_vs_m(df, ...)` | `m`, `win_rate_model_1` | Output of `Scripts/Comparative/run_winrate_evaluator.py` |
+| 2b. Several judges | `plot_win_rate_vs_m_multi([paths or dfs], labels=...)` | `m`, `win_rate_model_1` | Several `Scripts/Comparative/run_winrate_evaluator.py` outputs, e.g. one per judge model |
 
-Minimal usage, assuming the output paths from the commands above:
+Minimal usage, assuming the evaluators were run from the repository root with the output paths used in the two sub-READMEs (`results/demonstrative/likelihood_results.csv` and `results/comparative/winrate_results.csv`):
 
 ```python
 # Section 1: demonstrations
