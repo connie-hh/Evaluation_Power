@@ -11,23 +11,7 @@ Both evaluators are bootstrapped over a grid of sample sizes `m`. `Data_Analysis
 
 The scripts that produce the demonstrative and comparative data, as well as their evaluation algorithms, are documented in [Scripts/Demonstrative/README.md](Scripts/Demonstrative/README.md) and [Scripts/Comparative/README.md](Scripts/Comparative/README.md). This README covers the outputs of the final step of each evaluation experiment, and how they can be analyzed in [Data_Analysis.ipynb](Data_Analysis.ipynb).
 
-```
-.
-├── Data_Analysis.ipynb
-├── Example_Data/example_outputs/            # example comparative data (model responses, judge requests)
-└── Scripts/
-    ├── Demonstrative/
-    │   ├── score_model_responses.py         # human demonstrations -> per-model log probs
-    │   └── run_model_likelihood_evaluator.py
-    └── Comparative/
-        ├── Data_Generation/
-        │   ├── p1_generate_tested_model_responses.py
-        │   ├── p2_format_comparative_data.py
-        │   └── p3_decode_comparative_data.py
-        └── run_winrate_evaluator.py
-```
-
-## General Repository Requirements
+## General Requirements
 
 - Python 3 with `numpy`, `pandas`, and `matplotlib`. These are enough to run both evaluators and the notebook.
 - The upstream generation and scoring scripts also need `torch` and `transformers`.
@@ -36,6 +20,8 @@ The scripts that produce the demonstrative and comparative data, as well as thei
 pip install numpy pandas matplotlib          # evaluators + notebook
 pip install torch transformers               # upstream scoring / generation
 ```
+
+- [VLLM](https://docs.vllm.ai/en/latest/getting_started/installation/gpu/#pre-built-wheels) must also be installed to run generations from open-source Hugging Face models. 
 
 ## Data Generation and Evaluator Experiments.
 
