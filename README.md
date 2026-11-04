@@ -33,9 +33,9 @@ The final analysis notebook plots each evaluator's respective output metrics aga
 
 | Notebook section | Function | Reads columns | Input file |
 |---|---|---|---|
-| 1. Model score | `plot_log_avg_likelihood_vs_m(df, ...)` | `m`, `log_avg_likelihood_model_1`, `log_avg_likelihood_model_2` | Output of `p3_run_model_likelihood_evaluator.py` |
+| 1. Model score | `plot_log_avg_likelihood_vs_m(df, ...)` | `m`, `log_avg_likelihood_model_1`, `log_avg_likelihood_model_2` | Output of `Scripts/Demonstratives/p3_run_model_likelihood_evaluator.py` |
 | 2a. One judge | `plot_win_rate_vs_m(df, ...)` | `m`, `win_rate_model_1` | Output of `p3_run_winrate_evaluator.py` |
-| 2b. Several judges | `plot_win_rate_vs_m_multi([paths or dfs], labels=...)` | `m`, `win_rate_model_1` | Several `p3_run_winrate_evaluator.py` outputs, e.g. one per judge model |
+| 2b. Several judges | `plot_win_rate_vs_m_multi([paths or dfs], labels=...)` | `m`, `win_rate_model_1` | Several `Scripts/Comparative/p3_run_winrate_evaluator.py` outputs, e.g. one per judge model |
 
 Minimal usage, assuming the output paths from the commands above:
 
